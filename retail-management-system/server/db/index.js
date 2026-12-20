@@ -1,3 +1,4 @@
+
 import { DatabaseSync } from 'node:sqlite';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -6,7 +7,8 @@ import { runMigrations } from './migrate.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DB_PATH = path.join(__dirname, 'retail.db');
+// Use Render's database path when configured, otherwise use the local database.
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'retail.db');
 
 const db = new DatabaseSync(DB_PATH);
 
